@@ -1,0 +1,6 @@
+interface:
+  display_name: "Final Exam Question Bank"
+  short_description: "整理期末复习题库并生成可校验讲义流程"
+  default_prompt: "Use $final-exam-question-bank to turn course PDFs, PPTs, scans, and past papers into a source-tracked final exam question bank."
+policy:
+  allow_implicit_invocation: true
