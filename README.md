@@ -1,50 +1,32 @@
-# Lemon-Review
+# Lemon Review 2.0
 
-Lemon-Review 是一个用于整理期末复习题库的 Codex/Claude Skill 项目。
+把一门课的 PPT、历年卷、课本和作业整理成两份可以配着用的资料。保留原调用名 `$final-exam-question-bank`。
 
-它面向课程期末复习材料比较分散的场景：往年卷、答案文档、课件 PDF/PPT、扫描题、已有 LaTeX 草稿和人工校对记录混在一起时，用统一流程整理成可追踪、可编译、可检查的题库讲义。
+| 成品 | 怎么用 |
+| --- | --- |
+| 复习讲义 | 先看优先级及依据，再按章节学概念、方法、例题和易错点。每个重点都有配套题号。 |
+| 题库（含解析） | 前半部分独立作答，后半部分核对推导、判分要点与讲义位置。区分真题、改编题和自编题。 |
 
-## 适用场景
+## 使用
 
-- 从往年试卷、课件和复习资料中整理题库
-- 按模块建立考点覆盖表
-- 为题目和答案分配稳定编号
-- 标记题目来源、考点和核对状态
-- 生成 LaTeX/PDF 复习讲义
-- 检查 XeLaTeX 编译日志、中文缺字、预览页和题库完整性
+将整个 `final-exam-question-bank/` 文件夹放入客户端的 skills 目录。在课程目录中调用，例如：
 
-## 项目内容
+> 用 $final-exam-question-bank 整理这门课。以本学期老师划的范围为准，对照课件、作业和往年 A/B 卷，给我一份复习讲义和一份带解析的题库，难度接近原卷。
 
-```text
-final-exam-question-bank/
-├── SKILL.md                 # Skill 主说明
-├── agents/openai.yaml       # Codex UI 元数据
-├── references/workflow.md   # 题库整理工作流
-└── scripts/audit_exam_bank.py
+也可以加上“开卷，按题干关键词快速定位”“闭卷，只剩两天，先练基础题”“按 PPT 页序完整重构”或“只审查已有题库，不改文件”。没有真题也能用，但不会推算历史频率。只提供往年卷时，结论限于可见试题。
+
+[查看一段讲义与配套练习](final-exam-question-bank/references/example.md) · [查看整理与核验方法](final-exam-question-bank/references/workflow.md)
+
+## 可选工具
+
+以下命令从仓库根目录运行，使用 Python 3 标准库。脚本只负责检查，不会读取课件自动写讲义。
+
+```sh
+python final-exam-question-bank/scripts/check_pair.py 工作目录
+python final-exam-question-bank/scripts/audit_exam_bank.py 题库目录 --strict
+python -m unittest discover -s final-exam-question-bank/tests -v
 ```
 
-## 使用方式
+第一条使用示例中的三份 CSV 检查讲义位置、重点练习、题号、答案及核验状态。0 表示关联检查通过，1 表示存在缺口或待核项，2 表示输入错误。内容是否正确仍须回查原资料并独立解题。
 
-将 `final-exam-question-bank/` 放入 Codex 或 Claude 可识别的 skills 目录后，在整理期末复习题库时调用：
-
-```text
-Use $final-exam-question-bank to turn course PDFs, PPTs, scans, and past papers into a source-tracked final exam question bank.
-```
-
-也可以直接使用审计脚本检查已有题库目录：
-
-```bash
-python final-exam-question-bank/scripts/audit_exam_bank.py /path/to/question-bank
-```
-
-脚本会输出 `.tex` 文件数量、PDF 和预览图数量、章节和题目数量、题号覆盖情况、来源/状态标记，以及 LaTeX 日志中的常见问题。
-
-## 设计目标
-
-这个项目不追求复杂平台化，只保留复习题库整理中最容易反复出错的几件事：
-
-- 先做考点覆盖，再扩充题目
-- 题目和答案用稳定 ID 对齐
-- 保留来源和核对状态
-- 编译后检查日志和预览页
-- 用一个源文件维护刷题版和答案版，避免内容漂移
+第二条用于 LaTeX。每题用单独一行 `% ID：ZL-01` 声明，答案引用写作“答案：ZL-01”。严格模式只对同文件重复声明返回 1，跨文件复用不报错。没有识别到声明也不代表检查通过。

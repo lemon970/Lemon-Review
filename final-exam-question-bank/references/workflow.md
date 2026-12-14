@@ -1,67 +1,43 @@
-# Final Exam Question Bank Workflow
+# 从资料确定考法
 
-## Intake
+## 读材料时保留哪些信息
 
-Collect these materials before generating the bank:
+- 同一 PPT 与导出 PDF、同卷扫描件与答案副本归为同一来源；优先使用清晰完整版本。按文件和页区间记进度，大课逐章保存考点表，合并时查断页、术语别名和跨章先修关系。每批保留能回到原文的页码，不用上批摘要替代原始证据。
+- 对材料多或跨多轮的课程，把来源清单、已处理页段、待处理页段、已确认范围和未决问题写入工作区的进度文件。每次继续先读进度文件并抽查对应原件；上下文记忆或工具成功返回不等于资料已完整读取。
+- PPT 记录文件名和幻灯片序号；对示意图说明变量、箭头方向及变化结果。图像型公式、表格、扫描题的负号、上下标、选项与图中标记回看原页。课本在不同章节用可见页码校准；未确认时写 PDF 页序，不把固定偏移套到全书。真题记年份、卷别、题号和小问；来源不明就用文件名，不补年份。
+- 本期明确范围决定取舍；旧卷只证明曾经怎么考。老师明确不考的旧高频题不排进主线。本期新增但没有往年题的重点，用课堂例题或作业设计自编练习。不同老师或不同版本的材料不能直接合并统计。
+- 课件说明课程口径，课本用于核实与补足推导，作业反映训练深度。答案与推导矛盾时查题干版本、假设与原图；能分条件解释就分别给出，无法裁定则标待核，不把有争议的题当作唯一答案单选题。
 
-- Past exam papers and answer sheets.
-- Course PPT/PPTX and exported PDF slides.
-- Teacher review PDFs or summary handouts.
-- Scanned papers or phone images.
-- Existing notes, previous generated handouts, and old LaTeX drafts.
+## 怎样判断重点
 
-For scanned files, first determine whether text extraction works. If OCR is unreliable, mark extracted questions as `状态：待核` and keep the scan page reference.
+先按独立试卷建表：卷别｜题号｜题型与小问｜题干信号｜实际要求｜明示分值｜对应课件。综合题可以关联多个考点，但总分不重复累计。模拟卷与真题分列；统计覆盖卷数时每卷每考点只计一次，A/B 两卷不等于两年。仅对可判读的样本报告“可核对的 3 份卷中有 2 份出现”，残卷单列，不能用缺失页做未考证据。没有真题时不报频率、押题概率或预测分值。
 
-## Recommended Modules
+| 复习顺序 | 判断依据 | 对应内容 |
+|---|---|---|
+| 优先掌握 | 本期明确强调，或范围内多卷反复考查的具体能力 | 判断条件、完整示例、独立练习，必要时补易错变式 |
+| 随后练习 | 重点的先修能力、典型作业或范围内出现过的其他考法 | 讲清关键步骤，用短题或综合题的小问检验 |
+| 快速过一遍 | 范围内的背景概念或辨析点，考查证据有限 | 简明解释、对照表或自测问句 |
 
-For computer organization:
+优先级旁写具体理由。证据不足时写“重要性待定”，不能以 PPT 页数、重复页眉或资料缺失判定低优先级。必要时用一道原题做校准：只读讲义能否判断方法、解释每个条件并完成最后一步？如果不能，先补讲义再扩题。
 
-- `ZL`: instruction system, addressing, memory access count, PC-relative offset.
-- `IO`: I/O system, interrupt priority, masks, DMA, trace tables.
-- `YS`: arithmetic methods, complement, Booth, floating point, normalization.
-- `CC`: memory, SRAM/DRAM, expansion, decoding, cache fields.
-- `ZX`: bus, serial frame, parity, bandwidth, timing.
-- `CPU`: CPU datapath, micro-operations, microprogramming, control store.
-- `ZXBT`: special supplements, Hamming code, pipeline, CPI/MIPS.
+## 按使用场景调整
 
-For assembly and interface technology:
+- **开卷**：首页用“题干词 / 同义词 → 方法 → 章节或成品页码”反查。把相近方法的选择条件并排放。给可直接套用的回答结构及一个填写后的实例，导出后复查页码。
+- **闭卷或短期冲刺**：先列最小必记内容，再用遮住答案可复述的问题、短例、错因辨析和综合题练迁移。时间有限先压缩重复解释，不删公式条件和关键步骤。
+- **完整替代打印 PPT**：按指定文件和页码顺序，覆盖普通概念、图、表、课堂例题和推导。可合并连续动画页但保留页段；不按优先级重排。教材补充与原讲内容分开标识。
+- **仅有课件**：从课堂要求和例题提炼练习，不冒充真题。**仅有卷子**：按已观察到的考法组织，清楚限定为卷面覆盖范围，不能声称覆盖全课。
 
-- `HB-8086`: physical address, segment defaults, addressing forms.
-- `HB-INS`: instruction legality, flags, shifts, jumps.
-- `HB-DATA`: pseudo-instructions, DB/DW/DD, DUP, `$`, little-endian layout.
-- `HB-PROG`: loops, branches, subroutines, DOS interrupts, program reading.
-- `HB-IO`: I/O decoding, IN/OUT, address ranges.
-- `HB-8254`: modes, control word, count initial value, cascade.
-- `HB-8255`: modes, ports, control word, PC bit set/reset.
-- `HB-8259`: ICW/OCW, vector table, IRR/ISR/IMR, EOI, cascade.
-- `HB-ADDA`: ADC0809, DAC0832, sampling, voltage conversion.
-- `HB-BUS`: serial communication, RS-232/485, USB, PCI.
+## 写到什么深度
 
-## Item Template
+- 计算题：已知与所求 → 选公式的原因 → 符号、条件及单位 → 代入 → 量级或逆算检查。对照一个条件改变后不能照搬的情况。
+- 算法、证明题：识别信号 → 思路与步骤 → 正确性依据 → 边界与复杂度。按原卷要求决定是否给代码。图表题必须提供解题所需原图或等价信息。
+- 概念、论述、案例题：准确界定 → 与近义概念比较 → 从题干取证 → 应用规则 → 结论及限制。列出可接受的等价表述，不凭空分配官方分数。
+- 原题保留原意、条件和小问；换场景、选项或条件算改编。自编题注明依据的课内知识。按真题对照问法、长度、题型比例、难度与拆问方式；不要为了丰富题型超纲。选择题逐项试解，填空查同义答案，主观题给判分要点。答案不明先核对，必要时隔离待核题。
 
-Use a compact marker block when creating or revising questions:
+## 交付前检查
 
-```text
-ID：ZL-01
-来源：2024A / 2025B / PPT第7章 / 课本第4章 / 自编变式
-考点：相对寻址与访存次数
-状态：已核 / 待核
-```
+按考点和题型分别查漏：一章有题不代表练到了该章的大题。逐条检查原卷中未覆盖的问法和本期强调却未出现在旧卷的内容。题量不足时优先满足指定上限并说明未练部分。内部核对可使用 [示例](example.md) 中的三张表，运行 python scripts/check_pair.py 工作目录；它只检查记录关联，不能代替对正文的审核。
 
-The visible PDF can hide these markers if the final handout should stay clean, but the source file should keep them.
+中文 LaTeX 可选 ctexart 与 XeLaTeX，检查缺字、未定义引用和越界。每题单独一行写 % ID：ZL-01，答案用“答案：ZL-01”。运行 python scripts/audit_exam_bank.py 题库目录 --strict 仅对同文件重复声明返回 1，未识别声明不等于已验证。其他格式无需转 TeX。
 
-## Build And Review Loop
-
-1. Draft or revise `main.tex`.
-2. Compile with XeLaTeX.
-3. Check the log for missing Chinese characters and real errors.
-4. Export preview images for representative pages.
-5. Fix layout and content errors.
-6. Recompile and keep the final PDF separate from build artifacts.
-
-## Common Fixes
-
-- `Missing character` with Chinese: move Chinese out of `\texttt`, math mode, or Latin-only table cells; use normal Chinese text or `\textrm`.
-- Repeated answer drift: keep question and answer IDs identical and generate separate versions from one source.
-- Too many weak questions: merge duplicates and keep the version closest to the exam source.
-- Hard-to-review directory: move aux/log/toc/out into `build/`, raw sources into `source/`, and final PDFs into `final/`.
+检查两份实际导出物的目录、首个重点、密集表格、公式、跨页题、答案区及末页；确认没有缺图、截断、答案提前露出和失效页码。抽一道题从题面做起，再用解析回查讲义。未渲染就如实说明。
